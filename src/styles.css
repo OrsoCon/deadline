@@ -1,0 +1,478 @@
+:root {
+  --bg: #181a20;
+  --panel: #1f2229;
+  --panel-alt: #24272f;
+  --border: #333844;
+  --text: #e6e8ee;
+  --text-dim: #9096a3;
+  --accent: #6c8dff;
+  --accent-soft: rgba(108, 141, 255, 0.16);
+  --task-pending: rgba(255, 196, 92, 0.18);
+  --task-hit: rgba(108, 141, 255, 0.28);
+  --task-done: rgba(129, 199, 132, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.app-shell {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+.pane-header {
+  padding: 20px 24px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pane-header h2 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.hint code {
+  background: var(--panel-alt);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--accent);
+}
+
+/* Notes pane */
+
+.notes-pane {
+  flex: 1 1 50%;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  min-width: 0;
+}
+
+.notes-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.notes-title {
+  min-width: 0;
+}
+
+.notes-actions {
+  display: flex;
+  gap: 8px;
+  flex: none;
+  margin-top: 2px;
+}
+
+.notes-actions button {
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.notes-actions button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.notes-status {
+  padding: 6px 24px;
+  font-size: 12px;
+  color: #b6ddb8;
+  background: var(--task-done);
+  border-bottom: 1px solid var(--border);
+}
+
+.notes-editor {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+
+.notes-backdrop,
+.notes-textarea {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 20px 24px;
+  font-family: "Cascadia Code", "Consolas", ui-monospace, monospace;
+  font-size: 14.5px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow: auto;
+  border: none;
+}
+
+.notes-backdrop {
+  color: transparent;
+  pointer-events: none;
+}
+
+.notes-backdrop mark {
+  border-radius: 3px;
+  color: transparent;
+}
+
+.notes-backdrop mark.task-pending {
+  background: var(--task-pending);
+}
+
+.notes-backdrop mark.task-hit {
+  background: var(--task-hit);
+}
+
+.notes-backdrop mark.task-done {
+  background: var(--task-done);
+  text-decoration: line-through;
+  text-decoration-color: rgba(230, 232, 238, 0.5);
+}
+
+.notes-textarea {
+  background: transparent;
+  color: var(--text);
+  resize: none;
+  outline: none;
+  caret-color: var(--accent);
+}
+
+.notes-textarea::placeholder {
+  color: var(--text-dim);
+}
+
+/* Calendar pane */
+
+.calendar-pane {
+  flex: 1 1 50%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  min-width: 0;
+  overflow-y: auto;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-bottom: none;
+  padding-bottom: 16px;
+  gap: 16px;
+}
+
+.calendar-header h2 {
+  margin: 0 0 4px;
+}
+
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  flex: none;
+}
+
+.calendar-title {
+  min-width: 0;
+}
+
+.calendar-nav button {
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-nav button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.month-label {
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 140px;
+  text-align: center;
+}
+
+.today-btn {
+  width: auto !important;
+  padding: 0 10px;
+  font-size: 12px !important;
+  margin-left: 6px;
+}
+
+.week-start-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-left: 10px;
+}
+
+.week-start-control select {
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 3px 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.week-start-control select:hover {
+  border-color: var(--accent);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 0 16px;
+}
+
+.days-grid {
+  grid-auto-rows: 100px;
+}
+
+.weekday-row {
+  padding-top: 8px;
+  padding-bottom: 4px;
+}
+
+.weekday-cell {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  padding: 4px 0;
+}
+
+.day-cell {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  margin: 3px;
+  border-radius: 8px;
+  height: 100%;
+  overflow: hidden;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  cursor: pointer;
+  color: var(--text);
+  font-family: inherit;
+  text-align: left;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.day-cell:hover {
+  border-color: var(--accent);
+}
+
+.day-cell.other-month {
+  opacity: 0.35;
+}
+
+.day-cell.is-today .day-number {
+  background: var(--accent);
+  color: #10121a;
+  border-radius: 50%;
+}
+
+.day-cell.is-selected {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.day-cell.has-tasks {
+  border-color: #4a5064;
+}
+
+.day-number {
+  font-size: 12px;
+  font-weight: 600;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.day-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+}
+
+.task-chip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-family: inherit;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: none;
+  padding: 2px 5px;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+
+.task-chip:hover {
+  filter: brightness(1.2);
+}
+
+.task-chip .chip-check {
+  width: 10px;
+  flex: none;
+  font-weight: 700;
+}
+
+.task-chip .chip-tag-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.task-chip .chip-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.task-chip.is-completed {
+  background: var(--task-done);
+  color: #b6ddb8;
+}
+
+.task-chip.is-completed .chip-name {
+  text-decoration: line-through;
+  opacity: 0.75;
+}
+
+.task-more {
+  font-size: 10px;
+  color: var(--text-dim);
+}
+
+.day-detail {
+  margin: 8px 16px 24px;
+  padding: 14px 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.day-detail h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.day-detail-list {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.day-detail-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.day-detail-list li.is-completed .detail-name {
+  text-decoration: line-through;
+  color: var(--text-dim);
+}
+
+.detail-checkbox {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--panel-alt);
+  color: #b6ddb8;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.day-detail-list li.is-completed .detail-checkbox {
+  background: var(--task-done);
+  border-color: transparent;
+}
+
+.tag-badge {
+  flex: none;
+  font-size: 10px;
+  font-weight: 600;
+  color: #10121a;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    flex-direction: column;
+  }
+  .notes-pane,
+  .calendar-pane {
+    flex: 1 1 50%;
+  }
+  .notes-pane {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
